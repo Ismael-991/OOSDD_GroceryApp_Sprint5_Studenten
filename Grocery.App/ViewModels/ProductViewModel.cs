@@ -1,6 +1,7 @@
 ﻿using Grocery.Core.Interfaces.Services;
 using Grocery.Core.Models;
 using System.Collections.ObjectModel;
+using Grocery.Core.Interfaces;
 
 namespace Grocery.App.ViewModels
 {

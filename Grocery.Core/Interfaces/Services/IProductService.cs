@@ -1,6 +1,6 @@
 ﻿using Grocery.Core.Models;
 
-namespace Grocery.Core.Interfaces.Services
+namespace Grocery.Core.Interfaces
 {
     public interface IProductService
     {
@@ -13,5 +13,11 @@ namespace Grocery.Core.Interfaces.Services
         public Product? Get(int id);
 
         public Product? Update(Product item);
+        /// <summary>
+        /// Haalt een product op op basis van ID.
+        /// </summary>
+        /// <param name="id">Het ID van het product.</param>
+        /// <returns>Het gevonden Product of null.</returns>
+        Task<Product?> GetProductByIdAsync(int id);
     }
 }
