@@ -1,4 +1,5 @@
-﻿using Grocery.Core.Interfaces.Repositories;
+﻿using Grocery.Core.Interfaces;
+using Grocery.Core.Interfaces.Repositories;
 using Grocery.Core.Interfaces.Services;
 using Grocery.Core.Models;
 
@@ -36,6 +37,11 @@ namespace Grocery.Core.Services
         public Product? Update(Product item)
         {
             return _productRepository.Update(item);
+        }
+        public async Task<Product?> GetProductByIdAsync(int id)
+        {
+            await Task.CompletedTask;
+            return _productRepository.Get(id); // bestaande synchrone methode
         }
     }
 }
