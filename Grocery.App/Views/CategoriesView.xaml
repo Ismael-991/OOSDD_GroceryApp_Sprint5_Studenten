@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:Grocery.App.ViewModels"
+             xmlns:models="clr-namespace:Grocery.Core.Models"
+             xmlns:models1="clr-namespace:Grocery.Core.Models;assembly=Grocery.Core"
+             x:DataType="viewmodels:CategoriesViewModel"
+             x:Class="Grocery.App.Views.CategoriesView"
+             Title="Categorieën">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Titel -->
+        <Label Text="Categorieën" 
+               FontSize="Large" 
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               Margin="0,20,0,10" />
+
+        <!-- Lijst van categorieën -->
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Categories}"
+                        SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models1:Category">
+                    <Grid Padding="16" BackgroundColor="White">
+                        <Frame CornerRadius="8" 
+                               HasShadow="True" 
+                               Padding="12"
+                               HorizontalOptions="Fill">
+                            <Label Text="{Binding Name}" 
+                                   FontSize="Medium" 
+                                   VerticalOptions="Center"/>
+                        </Frame>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer 
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:CategoriesViewModel}}, Path=SelectCategoryCommand}"
+                                CommandParameter="{Binding .}" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Busy indicator (optioneel, voor later) -->
+        <!--
+        <ActivityIndicator Grid.Row="1"
+                           IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+        -->
+    </Grid>
+</ContentPage>
+
+
+

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:Grocery.App.ViewModels"
+             xmlns:models="clr-namespace:Grocery.Core.Models"
+             xmlns:models1="clr-namespace:Grocery.Core.Models;assembly=Grocery.Core"
+             x:DataType="viewmodels:ProductCategoriesViewModel"
+             x:Class="Grocery.App.Views.ProductCategoriesView"
+             Title="{Binding CurrentCategory.Name}">
+
+    <Grid RowDefinitions="Auto,*">
+        <Label Text="{Binding CurrentCategory.Name, StringFormat='Producten in {0}'}"
+               FontSize="Large"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               Margin="0,20,0,10" />
+        
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Products}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models1:Product">
+                    <Grid Padding="16">
+                        <Frame CornerRadius="8" HasShadow="True" Padding="12">
+                            <Label Text="{Binding Name}" FontSize="Medium" />
+                        </Frame>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
